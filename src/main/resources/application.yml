@@ -1,0 +1,75 @@
+#server:
+#  port: 8081
+#
+#spring:
+#  application:
+#    name: property-service
+#
+#  datasource:
+#    url: jdbc:mysql://localhost:3306/property_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+#    username: root
+#    password: "#RAJnaik37"
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    show-sql: true
+#    properties:
+#      hibernate:
+#        format_sql: true
+#
+#  redis:
+#    host: localhost
+#    port: 6379
+#    lettuce:
+#      pool:
+#        max-active: 8
+#        max-idle: 8
+#        min-idle: 0
+#        max-wait: -1ms
+#
+#logging:
+#  level:
+#    org.springframework: INFO
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: property-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/property_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: "#RAJnaik37"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  redis:
+    host: redis           # Redis container name (or 'localhost' if running locally)
+    port: 6379
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1ms
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 600000       # 10 minutes
+      cache-null-values: false
+
+logging:
+  level:
+    org.springframework: INFO
